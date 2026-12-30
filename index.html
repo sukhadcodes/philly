@@ -67,6 +67,86 @@
     header p{ display:none; }
   }
 </style>
+<style>
+  /* ---- Sleek modern theme: floating glass panels over a full-bleed map ---- */
+  body{ font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  main{ display:contents; }
+  #map{ position:fixed; inset:0; z-index:0; }
+  header{
+    position:fixed; top:16px; left:16px; width:384px; max-width:calc(100vw - 32px); z-index:1000;
+    border-radius:22px; padding:15px 18px 14px; gap:8px;
+    background:linear-gradient(120deg,rgba(9,20,42,.94),rgba(19,47,94,.92) 62%,rgba(124,45,18,.88));
+    backdrop-filter:blur(16px) saturate(1.4); -webkit-backdrop-filter:blur(16px) saturate(1.4);
+    box-shadow:0 18px 44px rgba(8,18,40,.35), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  header h1{ font-size:22px; font-weight:800; letter-spacing:-.02em; }
+  header p{ order:3; width:100%; font-size:12.5px; line-height:1.45; color:#c3d4ee; }
+  header .spacer{ display:none; }
+  header button{ margin-left:auto; padding:7px 12px; font-size:12.5px; background:rgba(255,255,255,.14); color:#fff; backdrop-filter:blur(8px); }
+  header button + button{ margin-left:0; }
+  header button:hover{ background:rgba(255,255,255,.28); }
+  #panel{
+    position:fixed; top:136px; left:16px; bottom:16px; width:384px; max-width:calc(100vw - 32px); z-index:999;
+    border-radius:24px; padding:16px;
+    background:rgba(248,250,252,.84);
+    backdrop-filter:blur(20px) saturate(1.5); -webkit-backdrop-filter:blur(20px) saturate(1.5);
+    border:1px solid rgba(255,255,255,.75);
+    box-shadow:0 24px 60px rgba(8,18,40,.28);
+    scrollbar-width:thin; scrollbar-color:rgba(100,116,139,.45) transparent;
+  }
+  #panel::-webkit-scrollbar{ width:5px; }
+  #panel::-webkit-scrollbar-thumb{ background:rgba(100,116,139,.4); border-radius:99px; }
+  .card{ background:rgba(255,255,255,.78); border:1px solid rgba(226,232,242,.9); border-radius:18px; box-shadow:0 6px 24px rgba(15,23,42,.06); }
+  .card h2{ font-size:12px; letter-spacing:.1em; }
+  #search{ border-radius:999px; padding:12px 17px; border-color:transparent; box-shadow:inset 0 0 0 1px var(--line), 0 4px 14px rgba(15,23,42,.05); }
+  .chip{ background:rgba(255,255,255,.85); padding:7px 13px; transition:all .15s; }
+  .chip:hover{ transform:translateY(-1px); }
+  .toggles input{ accent-color:var(--ink); width:17px; height:17px; }
+  .planner{ background:linear-gradient(150deg,#0d1f42,#173a6b); border:0; color:#fff; box-shadow:0 14px 34px rgba(13,31,66,.35); }
+  .planner h2{ color:#bcd3f5; }
+  .planner label{ color:#bcd3f5; }
+  .planner select{ border:0; border-radius:12px; padding:11px 12px; font-weight:600; }
+  #planBtn{ background:linear-gradient(90deg,var(--mfl),#7c3aed 55%,var(--bsl)); border-radius:12px; padding:13px; box-shadow:0 8px 20px rgba(0,119,200,.35); transition:transform .15s, filter .15s; }
+  #planBtn:hover{ transform:translateY(-1px); filter:brightness(1.08); }
+  #planOut .step{ background:rgba(255,255,255,.12); color:#fff; border-radius:12px; }
+  .spot{ border-radius:18px; border-color:rgba(226,232,242,.9); background:rgba(255,255,255,.85); padding:13px 14px; transition:transform .15s, box-shadow .15s, border-color .15s; }
+  .spot:hover{ transform:translateY(-2px); box-shadow:0 12px 28px rgba(15,23,42,.12); }
+  .spot .emoji{ width:40px; height:40px; border-radius:13px; background:#eef4fb; display:flex; align-items:center; justify-content:center; font-size:20px; flex:none; }
+  /* map pins */
+  .spot-pin{ width:34px; height:34px; border-radius:50%; transform:none; background:#fff; border:2.5px solid #333; box-shadow:0 6px 16px rgba(8,18,40,.35); }
+  .spot-pin span{ transform:none; font-size:16px; }
+  .station-pin{ width:11px; height:11px; border-width:2.5px; box-shadow:0 2px 6px rgba(8,18,40,.4); }
+  .ab-wrap{ display:flex; flex-direction:column; align-items:center; pointer-events:none; }
+  .ab-label{ font:800 11px/1 "Inter",-apple-system,sans-serif; letter-spacing:.07em; color:#fff; padding:6px 10px; border-radius:999px; white-space:nowrap; box-shadow:0 8px 20px rgba(8,18,40,.4); }
+  .ab-label.start{ background:#16a34a; } .ab-label.end{ background:#e11d48; }
+  .ab-dot{ position:relative; width:18px; height:18px; margin-top:5px; border-radius:50%; border:3.5px solid #fff; box-shadow:0 6px 16px rgba(8,18,40,.45); }
+  .ab-dot.start{ background:#16a34a; } .ab-dot.end{ background:#e11d48; }
+  .ab-dot::after{ content:""; position:absolute; inset:-13px; border-radius:50%; border:2px solid currentColor; opacity:.55; animation:abpulse 1.8s ease-out infinite; }
+  .ab-dot.start{ color:#16a34a; } .ab-dot.end{ color:#e11d48; }
+  @keyframes abpulse{ 0%{ transform:scale(.45); opacity:.7; } 100%{ transform:scale(1.25); opacity:0; } }
+  /* leaflet chrome */
+  .leaflet-popup-content-wrapper{ border-radius:18px; box-shadow:0 20px 48px rgba(8,18,40,.32); }
+  .leaflet-popup-content{ margin:16px 18px; }
+  .leaflet-tooltip{ border:0; border-radius:999px; padding:5px 11px; font-weight:700; font-size:12.5px; box-shadow:0 8px 22px rgba(8,18,40,.28); }
+  .leaflet-tooltip::before{ display:none; }
+  .leaflet-bar{ border:0 !important; border-radius:14px !important; overflow:hidden; box-shadow:0 12px 30px rgba(8,18,40,.3) !important; }
+  .leaflet-bar a{ width:38px !important; height:38px !important; line-height:38px !important; border:0 !important; }
+  .leaflet-control-attribution{ background:rgba(255,255,255,.72) !important; backdrop-filter:blur(8px); border-radius:0 10px 0 0; font-size:10px !important; }
+  #legend{
+    position:fixed; right:64px; bottom:22px; z-index:998; display:flex; gap:14px; align-items:center;
+    background:rgba(255,255,255,.86); backdrop-filter:blur(14px) saturate(1.4); -webkit-backdrop-filter:blur(14px) saturate(1.4);
+    border:1px solid rgba(255,255,255,.8); border-radius:999px; padding:9px 16px; font-size:12.5px; font-weight:700;
+    box-shadow:0 14px 34px rgba(8,18,40,.25);
+  }
+  #legend .swatch{ width:20px; }
+  #legend .ab-mini{ width:11px; height:11px; border-radius:50%; border:2.5px solid #fff; box-shadow:0 2px 6px rgba(8,18,40,.4); display:inline-block; vertical-align:-1px; margin-right:5px; }
+  @media (max-width:760px){
+    header{ top:12px; left:12px; right:12px; width:auto; }
+    header p{ display:none; }
+    #panel{ top:auto; left:12px; right:12px; bottom:12px; width:auto; height:45%; }
+    #legend{ display:none; }
+  }
+</style>
 </head>
 <body>
 <header>
@@ -91,9 +171,9 @@
 
     <section class="card planner">
       <h2>🚇 Trip planner</h2>
-      <label for="fromSel">From station</label>
+      <label for="fromSel">🟢 A — From station (start pin)</label>
       <select id="fromSel"></select>
-      <label for="toSel">To famous spot</label>
+      <label for="toSel">🔴 B — To famous spot (end pin)</label>
       <select id="toSel"></select>
       <button id="planBtn">Plan my ride</button>
       <div id="planOut"></div>
@@ -110,6 +190,13 @@
   </aside>
   <div id="map"></div>
 </main>
+<div id="legend">
+  <span><span class="ab-mini" style="background:#16a34a"></span>Start</span>
+  <span><span class="ab-mini" style="background:#e11d48"></span>End</span>
+  <span><span class="swatch" style="background:#0077c8"></span> L</span>
+  <span><span class="swatch" style="background:#f26a21"></span> B</span>
+  <span><span class="swatch" style="background:#d22630"></span> PATCO</span>
+</div>
 <div id="toast"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -207,7 +294,9 @@ function toast(msg){
 
 /* ---------------- Map ---------------- */
 const HOME = { center:[39.9526,-75.1635], zoom:13 };
-const map = L.map("map").setView(HOME.center, HOME.zoom);
+const map = L.map("map",{zoomControl:false}).setView(HOME.center, HOME.zoom);
+L.control.zoom({position:"bottomright"}).addTo(map);
+map.attributionControl.setPosition("bottomleft");
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   maxZoom:19
@@ -249,7 +338,7 @@ const spotMarkers = SPOTS.map((s,i)=>{
   const near = nearestStation(s[1],s[2]);
   const m = L.marker([s[1],s[2]],{ icon:L.divIcon({className:"",
       html:`<div class="spot-pin" style="background:${CATS[s[3]]}"><span>${s[4]}</span></div>`,
-      iconSize:[32,32],iconAnchor:[16,30]}), zIndexOffset:1000 })
+      iconSize:[34,34],iconAnchor:[17,17]}), zIndexOffset:1000 })
     .bindPopup(`<h3>${s[4]} ${s[0]}</h3>${s[5]}<br><br>
       🚇 Nearest station: <b>${near.name}</b>
       <span class="badge" style="background:${near.line.color}">${near.line.short}</span><br>
@@ -338,8 +427,8 @@ SPOTS.forEach((s,i)=>{
 fromSel.value = "1:14"; // City Hall (Broad St)
 toSel.value = 0;        // Liberty Bell
 
-window.setStart=(li,si)=>{ fromSel.value=li+":"+si; map.closePopup();
-  toast("Start set: "+LINES[li].stations[si][0]+" — now pick a spot and hit Plan."); };
+window.setStart=(li,si)=>{ fromSel.value=li+":"+si; map.closePopup(); updatePins(); planTrip(false);
+  toast("🟢 Start pin set: "+LINES[li].stations[si][0]); };
 window.setDest=i=>{ toSel.value=i; map.closePopup(); planTrip();
   document.querySelector(".planner").scrollIntoView({behavior:"smooth",block:"nearest"}); };
 
@@ -379,7 +468,8 @@ function shortestPath(startKey,endKey){
 const stByKey = k => allStations.find(s=>s.key===k);
 
 let routeLayer=null;
-function planTrip(){
+function planTrip(fly=true){
+  updatePins();
   const spot = SPOTS[+toSel.value];
   const dest = nearestStation(spot[1],spot[2]);
   const path = shortestPath(fromSel.value, dest.key);
@@ -415,13 +505,30 @@ function planTrip(){
   out.innerHTML=html;
 
   routeLayer=L.layerGroup([
-    L.polyline(nodes.map(n=>[n.lat,n.lng]),{color:"#14213d",weight:10,opacity:.35}),
-    L.polyline([[dest.lat,dest.lng],[spot[1],spot[2]]],{color:"#14213d",weight:3,dashArray:"2 7"})
+    L.polyline(nodes.map(n=>[n.lat,n.lng]),{color:"#ffffff",weight:11,opacity:.9}),
+    L.polyline(nodes.map(n=>[n.lat,n.lng]),{color:"#111827",weight:6,opacity:.9}),
+    L.polyline([[dest.lat,dest.lng],[spot[1],spot[2]]],{color:"#e11d48",weight:3.5,dashArray:"1 8",lineCap:"round"})
   ]).addTo(map);
-  map.flyToBounds(L.latLngBounds(nodes.map(n=>[n.lat,n.lng]).concat([[spot[1],spot[2]]])).pad(0.15));
-  setTimeout(()=>spotMarkers[+toSel.value].openPopup(), 700);
+  if(fly){
+    map.flyToBounds(L.latLngBounds(nodes.map(n=>[n.lat,n.lng]).concat([[spot[1],spot[2]]])).pad(0.18),{maxZoom:15});
+  }
 }
-$("#planBtn").onclick=planTrip;
+$("#planBtn").onclick=()=>planTrip(true);
+
+/* ---- Start (A) and End (B) pins: always visible, follow the planner ---- */
+function abIcon(kind,label){
+  return L.divIcon({className:"", iconSize:[92,54], iconAnchor:[46,50],
+    html:`<div class="ab-wrap"><div class="ab-label ${kind}">${label}</div><div class="ab-dot ${kind}"></div></div>`});
+}
+const startPin = L.marker([0,0],{icon:abIcon("start","A · START"), zIndexOffset:3000, interactive:false}).addTo(map);
+const endPin   = L.marker([0,0],{icon:abIcon("end","B · END"),     zIndexOffset:3000, interactive:false}).addTo(map);
+function updatePins(){
+  const st = stByKey(fromSel.value), spot = SPOTS[+toSel.value];
+  if(st) startPin.setLatLng([st.lat, st.lng]);
+  if(spot) endPin.setLatLng([spot[1], spot[2]]);
+}
+fromSel.addEventListener("change", ()=>planTrip(true));
+toSel.addEventListener("change", ()=>planTrip(true));
 
 /* ---------------- Header buttons ---------------- */
 $("#resetBtn").onclick=()=>{
@@ -446,6 +553,8 @@ $("#nearBtn").onclick=()=>{
 function setStartSilent(near){ fromSel.value=near.key; }
 
 renderList();
+updatePins();
+planTrip(false); // show the default A→B route and pins right away
 </script>
 </body>
 </html>
