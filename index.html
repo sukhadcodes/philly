@@ -160,7 +160,7 @@
   <aside id="panel">
     <section class="card">
       <h2>Find a spot</h2>
-      <input id="search" type="search" placeholder="Search Liberty Bell, cheesesteak, Rocky…">
+      <input id="search" type="search" placeholder="Search spots…">
       <div class="chips" id="catChips"></div>
     </section>
 
@@ -293,7 +293,9 @@ function toast(msg){
 }
 
 /* ---------------- Map ---------------- */
-const HOME = { center:[39.9526,-75.1635], zoom:13 };
+const HOME = window.innerWidth<=760
+  ? { center:[39.9410,-75.1570], zoom:13 }   // keep A/B pins above the mobile bottom sheet
+  : { center:[39.9526,-75.1580], zoom:14 };
 const map = L.map("map",{zoomControl:false}).setView(HOME.center, HOME.zoom);
 L.control.zoom({position:"bottomright"}).addTo(map);
 map.attributionControl.setPosition("bottomleft");
