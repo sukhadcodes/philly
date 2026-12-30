@@ -105,7 +105,7 @@
     <footer>
       Station positions are approximate and the lines are drawn schematically — check
       <a href="https://www.septa.org" target="_blank" rel="noopener">septa.org</a> for live schedules and service alerts.
-      Map © OpenStreetMap contributors, © CARTO.
+      Map © OpenStreetMap contributors.
     </footer>
   </aside>
   <div id="map"></div>
@@ -208,8 +208,8 @@ function toast(msg){
 /* ---------------- Map ---------------- */
 const HOME = { center:[39.9526,-75.1635], zoom:13 };
 const map = L.map("map").setView(HOME.center, HOME.zoom);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-  attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/">CARTO</a>',
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   maxZoom:19
 }).addTo(map);
 

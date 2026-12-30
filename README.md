@@ -25,7 +25,7 @@ Live site: https://sukhadcodes.github.io/philly/
 
 ## Tech
 
-Single static `index.html` — [Leaflet](https://leafletjs.com/) + OpenStreetMap/CARTO tiles.
+Single static `index.html` — [Leaflet](https://leafletjs.com/) + OpenStreetMap tiles.
 No build step; just open the file or serve the folder.
 
 Station positions are approximate and lines are drawn schematically — check
